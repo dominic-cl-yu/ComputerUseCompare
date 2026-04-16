@@ -1,0 +1,59 @@
+benchmark:
+  use_local_suite: true
+  output_dir: "./computer_use_runs"
+  max_turns: 20
+  save_turn_screenshots: true
+  interactive_confirm: true
+
+browser:
+  headless: false
+  viewport_width: 1440
+  viewport_height: 900
+  action_delay_ms: 120
+  allow_domains:
+    - "127.0.0.1"
+    - "localhost"
+
+providers:
+  # Azure computer-use-preview (uses the REST-based preview API)
+  azure_preview:
+    enabled: true
+    kind: "azure_preview"
+    endpoint: "https://YOUR-AZURE-CU-RESOURCE.openai.azure.com"
+    api_key_env: "AZURE_CU_API_KEY"
+    model: "computer-use-preview"
+    api_version: "2025-04-01-preview"
+
+  # Azure-hosted GPT-5.4 (separate endpoint / deployment)
+  azure_gpt54:
+    enabled: true
+    kind: "azure_gpt54"
+    endpoint: "https://YOUR-AZURE-GPT54-RESOURCE.openai.azure.com"
+    api_key_env: "AZURE_GPT54_API_KEY"
+    model: "YOUR-GPT54-DEPLOYMENT-NAME"
+
+  # OpenAI direct (uses api.openai.com — no custom endpoint needed)
+  # openai_gpt54:
+  #   enabled: false
+  #   kind: "openai_gpt54"
+  #   api_key_env: "OPENAI_API_KEY"
+  #   model: "gpt-5.4"
+
+  # Google Gemini computer-use
+  gemini_computer_use:
+    enabled: true
+    kind: "gemini_computer_use"
+    api_key_env: "GEMINI_API_KEY"
+    model: "gemini-2.5-computer-use-preview-10-2025"
+    # Optional: custom endpoint (e.g. Vertex AI or API gateway proxy)
+    # endpoint: "https://your-custom-gemini-endpoint.com"
+
+# Leave tasks empty to use the built-in local benchmark suite.
+# To benchmark a custom site instead, set use_local_suite: false above and define tasks like this:
+# tasks:
+#   - id: "custom_task"
+#     start_url: "https://example.com"
+#     prompt: "You are already on the correct website. Click the button labeled Start. Stop when the URL contains /done."
+#     success_check:
+#       type: "url_contains"
+#       value: "/done"

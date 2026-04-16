@@ -1,0 +1,4 @@
+computer_use_compare.yaml
+.venv/
+computer_use_runs/
+__pycache__/
